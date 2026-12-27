@@ -1,0 +1,21 @@
+{
+  "community": {
+    "id": "example-community",
+    "name": "Example Developer Community"
+  },
+  "event": {
+    "title": "Build Together",
+    "starts_at": "2027-01-16T15:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "venue": "Example venue (fictional)",
+    "cta": "Follow the community for future events"
+  },
+  "sources": [],
+  "assets": [],
+  "poster_asset_id": null,
+  "formats": [
+    "feed",
+    "story",
+    "reel"
+  ]
+}
