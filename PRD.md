@@ -1,12 +1,20 @@
 # Community Helper | Product requirements
 
-Draft 1 · Local MVP · Proposed product decisions
+Draft 2 · Bengaluru pilot · Proposed product decisions
+
+## First campaign
+
+Create a playable vertical MP4 for [One Last Ship, Codex Community Meetup Bengaluru](https://luma.com/123texdc) on 27 December 2026. Use the repository's Explainer Studio skill. Credit the community organizers and direct viewers to the community calendar for future events because registration has closed.
+
+Collect publicly discoverable earlier Bengaluru Codex events and record the source URL, date when verified, media availability and reuse status for each. Start with the [first meetup](https://luma.com/7ykbld4i) and [Codex hackathon](https://luma.com/x495vdw1). Distinguish announcements from recaps. Document missing or inaccessible sources. Never claim complete coverage without a verified calendar export. Use cleared media and original graphics for gaps. Check playback, mobile readability, factual accuracy and attribution before sharing.
+
+Keep event data, source collection, media selection and rendering separate. A second community should be able to replace the campaign configuration without changing the renderer. Future onboarding should let organizers upload their own folders, associate them with events and manage reuse permissions. No organizer folder is available for this pilot.
 
 ## Problem and outcome
 
 A community organizer announces a meetup and has a folder of photos, clips and scattered links from earlier editions. Finding usable material and preparing different social sizes takes time. Community Helper should let one organizer produce a ready-to-review campaign in under five minutes once the source media is available.
 
-The first pilot is a fictional Codex meetup. A successful session ends with a downloaded, legible poster or short highlight reel that accurately identifies the upcoming event. The organizer retains editorial control and publishes manually.
+A successful session ends with a downloaded, legible poster or short highlight reel that accurately identifies the event. The organizer retains editorial control and publishes manually.
 
 ## Pilot workflow
 
@@ -39,4 +47,10 @@ Use a loopback-only service. Validate public HTTPS destinations again on redirec
 
 Run five timed sessions with volunteer organizers using approved media. Target four completed exports without help, a median under five minutes and zero incorrect event details or excluded assets in outputs. Record results manually with consent. Check desktop and narrow layouts, offline uploads, corrupt files, expired URLs and unsupported codecs.
 
-Before expanding, confirm which communities and platforms matter most, whether MP4 is mandatory, and whether organizers want automatic announcement extraction or prefer manual entry. Defer scheduling, social sign-in and direct publishing until pilot feedback.
+Before expanding, confirm which communities and platforms matter most and whether organizers want automatic announcement extraction or prefer manual entry. Defer scheduling, social sign-in and direct publishing until pilot feedback.
+
+## Source decision | Luma
+
+Separate finding past events from obtaining recap footage. A new Luma URL alone does not guarantee either. For the pilot, let organizers select an approved local folder of event photos and clips or scan a specific public recap page. If there are no matches, show that explicitly and offer uploads. Do not silently substitute another community's assets.
+
+For a later authorized integration, use the [calendar events endpoint](https://docs.luma.com/reference/get_v1-calendars-events-list) with before and pagination, then filter for ended events. [Luma Plus and a calendar key](https://help.luma.com/p/luma-api) are required. Keep the key server-side. Request no guest data. Show past event names and dates for selection, then associate an organizer-approved album with each event. Test on a consenting calendar before promising coverage. Without calendar access, support named folders and individual recap links independently.
