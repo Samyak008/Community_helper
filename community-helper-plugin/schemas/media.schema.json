@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "path",
+    "sha256",
+    "kind",
+    "source_id",
+    "permission"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "image",
+        "video"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "permission": {
+      "enum": [
+        "approved",
+        "unknown",
+        "denied"
+      ]
+    }
+  }
+}
