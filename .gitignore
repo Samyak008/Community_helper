@@ -1,0 +1,14 @@
+.deps/
+__pycache__/
+media/
+*.mp4
+*.jpg
+*.zip
+.env
+.env.*
+bengaluru/_*/
+bengaluru/fonts/
+bengaluru/*.ffscript
+bengaluru/recaps.json
+bengaluru/*.inventory.json
+bengaluru/credits.json

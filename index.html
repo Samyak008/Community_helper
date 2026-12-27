@@ -1,0 +1,225 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Community Helper • Campaign studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#20221f;font:15px system-ui}header{padding:18px 5%;background:white;border-bottom:1px solid #deded6;font-weight:750;font-size:20px}b{background:#d5fb70;padding:5px 10px;border-radius:10px;margin-right:8px}small{float:right;font:13px system-ui;color:#616455;margin-top:7px}main{max-width:1130px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1.15fr;gap:28px}section{min-width:0}article{background:white;padding:22px;border:1px solid #deded6;border-radius:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 15px}label,p{display:block;font-size:13px;color:#55594e;margin:11px 0 4px}input:not([type=checkbox]),button,select{font:inherit;padding:11px;border:1px solid #d8dad2;border-radius:9px;background:white;width:100%;min-width:0;color:inherit}button,select{cursor:pointer;font-weight:600;width:auto}button:hover{background:#eaf4cd}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}canvas{display:block;max-width:100%;max-height:54vh;border-radius:9px;margin:18px auto}#stage{position:sticky;top:15px;align-self:start}#save,#movie{flex:1;background:#20221f;color:white}#save{background:#d5fb70;color:#20221f}#tray{display:flex;overflow:auto;gap:6px}#tray button{flex:none;padding:3px;position:relative}#tray [aria-pressed=true]{border:3px solid #628222}#tray img,#tray video{width:80px;height:70px;object-fit:cover}#tray span{position:absolute;left:4px;top:4px;background:white;border-radius:6px;padding:2px 5px}p{line-height:1.5}#notice{color:#924112}@media(max-width:760px){main{display:block;padding:12px}small{display:none}}
+</style>
+<header><b>✳</b> Community Helper <small>Campaign studio &nbsp; / &nbsp; Local session</small></header>
+<main><section><article id="details"><h2>Event details</h2>
+<label for="org">Community</label><input id="org" maxlength=60 value="Codex Community Bengaluru">
+<label for="title">Event name</label><input id="title" maxlength=75 value="One Last Ship">
+<label for="date">Date & time</label><input id="date" maxlength=65 value="27 December 2026 · 1–6 PM IST">
+<label for="venue">Location</label><input id="venue" maxlength=70 value="Bengaluru, India">
+<label for="cta">Call to action</label><input id="cta" maxlength=65 value="luma.com/codex-community">
+</article><article><h2>Find social recaps</h2>
+<div class=row><input id="community" aria-label="Community search" value="Codex"><input id="city" aria-label="City" value="Bengaluru"></div>
+<label for="posts">Optional public post links · one per line</label>
+<textarea id="posts" rows="2" style="width:100%;border:1px solid #d8dad2;border-radius:9px" placeholder="LinkedIn, Instagram or X"></textarea>
+<label><input id="live" type=checkbox checked> Search the web for past meetups</label>
+<button id="find">Find photos & clips</button>
+<p id="progress" role=status></p><div id="results"></div>
+<p>Review candidates and confirm permission before exporting. Private posts and login-only galleries are unavailable.</p>
+<details><summary>Other sources</summary>
+<div class=row><input id="link" aria-label="Public recap page" placeholder="https://example.com/recap"><button id="scan">Scan</button></div>
+<p>Scan an approved public recap page or add local media. A Luma link cannot import calendar history. Up to 30 files per batch.</p>
+<input hidden id="files" type=file multiple accept="image/*,video/*"><button id="upload">＋ Add files</button> <button id="folder">Add folder</button><input hidden id="album" type=file webkitdirectory multiple>
+</details><p role=status id="status">No media yet. Showing sample artwork.</p><div id="tray"></div>
+<p id="hint" hidden>Click to select or remove. The first selection is the poster cover. Hover for source.</p>
+<button id="draft" hidden>Suggest a 30s sequence</button>
+<label><input id="rights" type=checkbox> I have permission to reuse the selected media.</label>
+</article></section>
+<section id="stage"><article><div class=row><strong>Live preview</strong><select id="size" aria-label="Format"><option value=1080>Feed · 1:1</option><option value=1920>Story · 9:16</option></select><select id="color" aria-label="Accent"><option value="#d5fb70">Lime</option><option value="#ffad87">Peach</option><option value="#acbcff">Iris</option></select></div>
+<canvas width=1080 height=1080 id="art"></canvas>
+<div class=row><button id="save">↓ Save PNG</button><button id="movie">↓ Save video</button></div>
+<p id="notice" role=status></p><p>Silent video · 3 seconds per selection. Keep this tab active during export. Reloading clears the session.</p></article></section></main>
+<script>
+const $=id=>document.getElementById(id), c=$('art'), g=c.getContext('2d'), selected=[], fields=[...document.querySelectorAll('#details input')]
+
+function draw(m=selected[0],time=0){
+ const h=c.height,accent=$('color').value
+ g.fillStyle='#1c1747';g.fillRect(0,0,1080,h)
+ if(m){
+ const w=m.videoWidth||m.naturalWidth,v=m.videoHeight||m.naturalHeight,s=Math.max(1080/w,h/v)*(1+time*.04)
+ g.drawImage(m,(1080-w*s)/2,(h-v*s)/2,w*s,v*s)
+ }else{
+ g.save();g.translate(760,h*.29);g.rotate(time*.25)
+ for(let i=0;i<32;i++){g.rotate(Math.PI/16);g.fillStyle=i%2?'#a999ff':'#7561ff';g.fillRect(90,-22,600,44)}
+ g.restore()
+ }
+ const shade=g.createLinearGradient(0,0,0,h)
+ ;[[0,.66],[.25,.06],[.56,.67],[1,.97]].forEach(([a,b])=>shade.addColorStop(a,'rgba(9,8,23,'+b+')'))
+ g.fillStyle=shade;g.fillRect(0,0,1080,h)
+ const [org,name,date,place,cta]=fields.map(f=>f.value.trim())
+ function line(str,y,size,color='white',x=68,width=944){
+ g.font='bold '+size+'px Arial';g.fillStyle=color;g.fillText(str,x,y,width)
+ }
+ line('✳  '+org.toUpperCase(),108,43,accent)
+ let words=name.split(' '),rows=['']
+ g.font='bold 150px Arial'
+ for(const word of words){
+ let last=rows.length-1,t=(rows[last]+' '+word).trim()
+ if(rows[last]&&g.measureText(t).width>944&&last<2)rows.push(word)
+ else rows[last]=t
+ }
+ rows.forEach((r,i)=>line(r,h-390-(rows.length-i-1)*144,150))
+ line(date,h-278,49,accent);line(place,h-207,46)
+ g.fillStyle=accent;g.beginPath();g.roundRect(68,h-151,944,94,47);g.fill()
+ line(cta,h-90,40,'#111122',110,780);line('↗',h-88,50,'#111122',919)
+}
+$('details').oninput=$('color').onchange=()=>draw()
+$('size').onchange=()=>{c.height=+$('size').value;draw()}
+draw()
+async function request(path,body){
+ let r=await fetch('/'+path,{method:'POST',body})
+ if(!r.ok)throw Error(await r.text())
+ return path==='asset'?r.blob():r.json()
+}
+async function add(file,source,choose=true){
+ let video=file.type.startsWith('video/'),m=document.createElement(video?'video':'img'),url=URL.createObjectURL(file)
+ m.loop=m.muted=m.playsInline=true
+ try{await new Promise((ok,bad)=>{
+ let timer=setTimeout(bad,15000)
+ m[video?'onloadeddata':'onload']=()=>{clearTimeout(timer);ok()}
+ m.onerror=()=>{clearTimeout(timer);bad()};m.src=url
+ })}catch{URL.revokeObjectURL(url);throw Error('Cannot decode')}
+ let btn=document.createElement('button'),label=document.createElement('span')
+ btn.title=source;btn.setAttribute('aria-label',source);btn.append(m,label);$('tray').append(btn)
+ btn.onclick=()=>{
+ let i=selected.indexOf(m)
+ if(i<0)selected.push(m);else selected.splice(i,1)
+ $('rights').checked=false;$('notice').textContent=''
+ for(let b of $('tray').children){
+ let n=selected.indexOf(b.firstChild)
+ b.setAttribute('aria-pressed',n>=0);b.lastChild.textContent=(b.firstChild.tagName==='VIDEO'?'▶ ':'')+(n<0?'+':n+1)
+ }
+ draw()
+ }
+ if(choose){btn.click()}else{btn.setAttribute('aria-pressed','false');label.textContent=video?'▶ +':'+'}
+ $('hint').hidden=false;$('draft').hidden=false
+}
+function lock(value){document.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=value)}
+async function collect(files){
+ lock(true);let n=0,fail=0
+ try{
+ $('status').textContent='Reading source…'
+ const list=files||await request('scan',$('link').value)
+ for(const item of list.slice(0,30)){
+ $('status').textContent='Loading '+(++n)+' of '+Math.min(list.length,30)
+ try{await add(files?item:await request('asset',item),files?(item.webkitRelativePath||item.name):item)}catch{fail++}
+ }
+ $('status').textContent=list.length?(n-fail)+' added · '+(list.length-n+fail)+' skipped (30 per batch)':'No media found. Try uploading files.'
+ }catch(e){$('status').textContent=e.message}
+ finally{lock(false)}
+}
+const imported=new Set()
+$('draft').onclick=()=>{
+ const buttons=[...$('tray').children]
+ for(const button of buttons){
+  if(button.getAttribute('aria-pressed')==='true')button.click()
+ }
+ const groups=new Map()
+ for(const button of buttons){
+  const m=button.firstChild
+  const width=m.videoWidth||m.naturalWidth,height=m.videoHeight||m.naturalHeight
+  if(Math.min(width,height)<300||width/height>2.1)continue
+  if(!groups.has(button.title))groups.set(button.title,[])
+  const target=c.width/c.height
+  const score=(m.tagName==='VIDEO'?10:0)+Math.min(1,width/c.width)+Math.min(1,height/c.height)-Math.abs(Math.log(width/height/target))
+  groups.get(button.title).push({button,score})
+ }
+ const queues=[...groups.values()].map(q=>q.sort((a,b)=>b.score-a.score)).sort((a,b)=>b[0].score-a[0].score)
+ while(selected.length<10&&queues.some(q=>q.length)){
+  for(const q of queues){
+   if(q.length&&selected.length<10)q.shift().button.click()
+  }
+ }
+ $('rights').checked=false
+ $('status').textContent=selected.length?selected.length+' picks · '+(selected.length*3)+' seconds. Check the order, crops and permissions.':'No large enough candidates. Select manually.'
+}
+$('find').onclick=async()=>{
+ lock(true)
+ const report=$('progress'),list=$('results')
+ report.textContent='Looking for public posts and gallery attachments…'
+ list.replaceChildren()
+ try{
+  const {posts,errors,provider}=await request('discover',JSON.stringify({
+   community:$('community').value,city:$('city').value,extra:$('posts').value,live:$('live').checked
+  }))
+  const queue=[]
+  for(const row of posts){
+   const line=document.createElement('p'),a=document.createElement('a')
+   a.href=row.post;a.target='_blank';a.rel='noopener noreferrer'
+   a.textContent=row.post.split('/').pop().split('_')[0].slice(0,25)
+   line.append(a,' · '+row.origin+' · '+(row.error?'unavailable':row.media.length+' attachments'))
+   list.append(line)
+   for(const src of row.media){
+    if(!imported.has(src.split('?')[0]))queue.push([src,row.post])
+   }
+  }
+  let loaded=0,failed=0
+  const jobs=queue.slice(0,30)
+  const count=jobs.length
+  async function worker(){
+   while(jobs.length){
+    const [src,post]=jobs.shift()
+    try{
+     const file=await request('asset',src)
+     await add(file,post,false)
+     imported.add(src.split('?')[0]);loaded++
+    }catch{failed++}
+    report.textContent='Loading public media '+(loaded+failed)+' / '+count
+   }
+  }
+  await Promise.all([worker(),worker(),worker()])
+  report.textContent=provider+' · '+posts.filter(x=>x.origin==='search').length+' live matches · '+posts.filter(x=>x.origin==='saved').length+' saved posts · '+loaded+' new files · '+(failed+queue.length-count)+' skipped'+(errors.length?' · Search partially unavailable':'')
+  $('status').textContent=$('tray').children.length?'Click thumbnails in playback order to include them.':'No public media found. Add a post link or try another city.'
+ }catch(e){report.textContent=e.message}
+ finally{lock(false)}
+}
+$('scan').onclick=()=>collect()
+$('upload').onclick=()=>$('files').click()
+$('folder').onclick=()=>$('album').click()
+$('album').onchange=e=>{collect([...e.target.files].filter(f=>/^(image|video)\//.test(f.type)));e.target.value=''}
+$('files').onchange=e=>{collect([...e.target.files]);e.target.value=''}
+function ready(){
+ $('notice').textContent=fields.slice(0,4).some(f=>!f.value.trim())?'Complete the event details.':selected.length&&!$('rights').checked?'Confirm permission for the selected media.':''
+ return !$('notice').textContent
+}
+function download(blob,ext){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='event-'+c.height+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('save').onclick=()=>{if(ready())c.toBlob(b=>download(b,'png'))}
+$('movie').onclick=async()=>{
+ if(!ready())return
+ lock(true);let stream,rec
+ try{
+ stream=c.captureStream(30)
+ rec=new MediaRecorder(stream,{videoBitsPerSecond:6000000})
+ let chunks=[]
+ rec.ondataavailable=e=>chunks.push(e.data)
+ const done=new Promise(resolve=>rec.onstop=resolve)
+ rec.start()
+ for(const m of selected.length?selected:[null]){
+ if(m?.play)await m.play()
+ let start=performance.now()
+ await new Promise(resolve=>{
+ function tick(now){
+ let t=(now-start)/3000
+ draw(m,t);$('notice').textContent='Recording scene '+(selected.indexOf(m)+1||1)+'…'
+ if(t<1)requestAnimationFrame(tick);else resolve()
+ }
+ tick(start)
+ })
+ m?.pause?.()
+ }
+ rec.stop();await done
+ if(!chunks.length)throw Error()
+ download(new Blob(chunks,{type:rec.mimeType}),rec.mimeType.includes('mp4')?'mp4':'webm')
+ $('notice').textContent=''
+ }catch{$('notice').textContent='Recording failed. Try Chrome or Edge, or save a PNG.'}
+ finally{
+ stream?.getTracks().forEach(t=>t.stop())
+ for(let m of selected)if(m.pause){m.pause();m.onseeked=()=>draw();m.currentTime=0}
+ lock(false);draw()
+ }
+}
+</script>

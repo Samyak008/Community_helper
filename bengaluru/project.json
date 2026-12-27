@@ -1,0 +1,27 @@
+{
+  "topic": "Codex developer community Bengaluru One Last Ship",
+  "preset": "education-general",
+  "preset_reason": "no keyword matched; default preset",
+  "base": "light",
+  "dims": [
+    "2d"
+  ],
+  "starter": "story-2d.js",
+  "plan": {
+    "kind": "mp4",
+    "duration": 30.0,
+    "platform": "instagram",
+    "fps": 30,
+    "frames": 900,
+    "notes": [
+      "Instagram does not animate GIFs, so the output is MP4"
+    ],
+    "chunks": 1
+  },
+  "platform": "instagram",
+  "policy": {
+    "gif_max_seconds": 15,
+    "max_total_seconds": 600,
+    "min_seconds": 3
+  }
+}
